@@ -20,9 +20,7 @@ export default async function LoginPage({
       <div className="w-full max-w-sm">
         <div className="mb-8">
           <h1 className="font-serif text-3xl tracking-tight">Buttler</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Til tjeneste. Men kun for én.
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">Privat research-agent</p>
         </div>
 
         <form action={login} className="space-y-4">

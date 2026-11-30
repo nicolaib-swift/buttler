@@ -2,11 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ConciergeBell, Database, Radio, Sprout } from 'lucide-react'
+import { Database, LayoutDashboard, Radio, Sprout } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
-  { href: '/bord', label: 'Det friske bord', icon: ConciergeBell },
+  { href: '/overblik', label: 'Overblik', icon: LayoutDashboard },
   { href: '/fodre', label: 'Fodre Buttler', icon: Sprout },
   { href: '/kilder', label: 'Kilder', icon: Database },
   { href: '/buttler', label: 'Buttler', icon: Radio },

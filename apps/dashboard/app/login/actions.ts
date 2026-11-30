@@ -27,7 +27,7 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
-  redirect('/bord')
+  redirect('/overblik')
 }
 
 export async function logout() {

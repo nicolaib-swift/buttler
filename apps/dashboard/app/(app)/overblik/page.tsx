@@ -7,7 +7,7 @@ import { PitchCard } from '@/components/pitch-card'
 
 export const dynamic = 'force-dynamic'
 
-export default async function BordPage() {
+export default async function OverblikPage() {
   const supabase = await createClient()
   const today = format(new Date(), 'yyyy-MM-dd')
 
@@ -43,8 +43,8 @@ export default async function BordPage() {
   return (
     <>
       <PageHeader
-        title="Det friske bord"
-        subtitle={brief?.headline ?? 'Dagens idéer, klar til redaktionsmøde.'}
+        title="Overblik"
+        subtitle={brief?.headline ?? 'Dagens historieidéer, rangeret efter score.'}
       />
 
       <div className="space-y-10 px-8 py-6">
@@ -53,8 +53,8 @@ export default async function BordPage() {
             served.map((p) => <PitchCard key={p.id} pitch={p} />)
           ) : (
             <EmptyState
-              title="Bordet er ikke dækket endnu"
-              body="Buttler har ikke kørt. Når workeren er sat op og kilderne godkendt, står der et friskt bord her hver morgen kl. 08.00."
+              title="Ingen idéer endnu"
+              body="Buttler har ikke kørt. Når workeren er sat op og kilderne godkendt, ligger dagens idéer her hver morgen kl. 08.00."
             />
           )}
         </section>
@@ -66,7 +66,7 @@ export default async function BordPage() {
         )}
 
         {warm && warm.length > 0 && (
-          <Section title="Stadig varme" count={warm.length}>
+          <Section title="Stadig aktuelle" count={warm.length}>
             {warm.map((p) => <PitchCard key={p.id} pitch={p} />)}
           </Section>
         )}

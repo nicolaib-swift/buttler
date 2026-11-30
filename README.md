@@ -1,6 +1,6 @@
 # Buttler
 
-Personlig, døgndrevet research-agent. Ét bord, én læser.
+Personlig, døgndrevet research-agent. Én læser.
 
 Se [BUTTLER_SPEC.md](./BUTTLER_SPEC.md) for hvad den skal kunne og hvorfor.
 

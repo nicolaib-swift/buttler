@@ -2,7 +2,7 @@
 
 Personlig, døgndrevet research-agent for Nicolai Bøttkjær, privatøkonomisk analytiker, Jyllands-Posten.
 
-**Grundidé:** Buttler er ikke en chatbot. Den venter ikke på spørgsmål. Den er et researchsekretariat med én læser, som hver morgen kl. 08.00 har **et friskt bord dækket** — klar til redaktionsmøde med konkrete historieidéer, regnestykker og projektforslag.
+**Grundidé:** Buttler er ikke en chatbot. Den venter ikke på spørgsmål. Den er et researchsekretariat med én læser, som hver morgen kl. 08.00 har **et overblik klar** — konkrete historieidéer, regnestykker og projektforslag, klar til redaktionsmøde.
 
 ---
 
@@ -28,7 +28,9 @@ Konsekvens for arkitekturen: **alle tidsserier skal kunne brydes ned på kommune
 
 Kilder lever i en `sources`-tabel med `enabled`, `weight` og løbende `hit_rate`. Buttler kan selv foreslå at slå en kilde fra, hvis den ikke har leveret brugbare fund, og du godkender. Ingen kildeliste er endelig.
 
-**Discovery-run (første kørsel):** Buttler slår indikatorerne nedenfor op i Danmarks Statistiks metadata-API (`/v1/subjects`, `/v1/tables`) og Nationalbankens statistikbank, foreslår konkrete tabel- og serie-ID'er, og du godkender dem i dashboardet. Derefter er de faste, indtil nogen ændrer dem.
+**Discovery-run:** Buttler slår indikatorerne nedenfor op i Danmarks Statistiks metadata-API (`/v1/tables`) og i Folketingets aktør-tabel, og lægger konkrete tabel- og aktør-ID'er til din godkendelse i dashboardet. Findes et ID ikke længere, rapporteres det som `DØDT ID` i stedet for at forsvinde stiltiende. Kørslen er idempotent: ugodkendte forslag ryddes før nye lægges ind, godkendte røres aldrig.
+
+Indikatorer som DST ikke dækker — ejendomsvurderinger, afdragsfrihed, bidragssatser, elpriser, liggetider, kommunale grundskyldspromiller — står eksplicit som `NOT_IN_DST` i `apps/worker/src/indicators.ts`, så de ikke bliver glemt og ikke forveksles med en fejlet discovery.
 
 ### 2.2 Indikatorkatalog (Fase 1)
 
@@ -93,7 +95,7 @@ Kilder lever i en `sources`-tabel med `enabled`, `weight` og løbende `hit_rate`
 
 **Dokumenttyper:** §20-spørgsmål og -svar, udvalgsspørgsmål og -svar (Skatteudvalget, Boligudvalget, Erhvervsudvalget, Finansudvalget), lovforslag, beslutningsforslag, samrådsspørgsmål, aktstykker.
 
-**Regel:** alt læses, kun det bedste kommer på bordet. Ingen nøgleordsfiltrering i indtaget — filtreringen sker i vurderingen, så Buttler kan lære hvad der er interessant i stedet for at blive begrænset af en ordliste jeg gætter på i dag.
+**Regel:** alt læses, kun det bedste kommer frem. Ingen nøgleordsfiltrering i indtaget — filtreringen sker i vurderingen, så Buttler kan lære hvad der er interessant i stedet for at blive begrænset af en ordliste jeg gætter på i dag.
 
 ### 2.4 Dokument- og analysekilder
 - Høringsportalen — lovforslag i høring, dvs. historier før alle andre
@@ -127,7 +129,7 @@ Buttlers leverance er ikke en artikel. Det er et **pitch-kort** — det du kan t
 
 ### 3.1 Scoringsmodellen
 
-**Porten: privatøkonomi er overlæggeren.** Privatøkonomi-relevans er ikke en delscore, det er en adgangsbetingelse. Buttler giver 0–10. Under 6 → kortet dør, uanset hvor højt det ellers ville score. En fremragende historie om forsvarsbudgettet kommer ikke på bordet.
+**Porten: privatøkonomi er overlæggeren.** Privatøkonomi-relevans er ikke en delscore, det er en adgangsbetingelse. Buttler giver 0–10. Under 6 → kortet dør, uanset hvor højt det ellers ville score. En fremragende historie om forsvarsbudgettet kommer ikke med.
 
 **Derefter vægtet score, 0–100:**
 
@@ -165,23 +167,23 @@ Twist-taksonomi Buttler arbejder med:
 
 ---
 
-## 5. Det friske bord — døgnrytmen
+## 5. Overblikket — døgnrytmen
 
-Et bord skal stå klar **kl. 08.00**, hver dag. Kørslerne spredes, så der er tid til at fejle og prøve igen:
+Overblikket skal være klar **kl. 08.00**, hver dag. Kørslerne spredes, så der er tid til at fejle og prøve igen:
 
 | Tid | Kørsel |
 |---|---|
 | 02.00 | **Indsamling** — poll alle kilder, gem rå signaler, hash og dedup |
 | 04.00 | **Analyse** — kryds mod arkiv og afvisningshistorik, kør regnestykker i Python på faktiske data, score |
 | 06.00 | **Kuratering** — vælg de 5–7 bedste, skriv pitch-kort, konkurrenttjek og twist-forslag |
-| 07.30 | Bordet låses |
-| 08.00 | Du åbner dashboardet. *Bordet er dækket.* |
+| 07.30 | Overblikket låses |
+| 08.00 | Du åbner dashboardet. Overblikket står der. |
 
 Ingen notifikationer i Fase 1 — kun dashboardet.
 
-**Kort der ikke bliver brugt** ryger ikke i skraldespanden. De flyttes til "Stadig varme" og kan genopstå, hvis der kommer nye data. Et kort du pinner, bliver "Jeg arbejder på den", og Buttler holder øje med udviklingen i den.
+**Kort der ikke bliver brugt** ryger ikke i skraldespanden. De flyttes til "Stadig aktuelle" og kan genopstå, hvis der kommer nye data. Et kort du pinner, bliver "Jeg arbejder på den", og Buttler holder øje med udviklingen i den.
 
-**Og hvis der ikke er noget:** så siger Buttler det. Et bord med to gode kort slår et bord med syv, hvoraf fem er fyld. En kollega der altid har syv idéer er en kollega du holder op med at tro på.
+**Og hvis der ikke er noget:** så siger Buttler det. To gode kort slår syv, hvoraf fem er fyld. En kollega der altid har syv idéer er en kollega du holder op med at tro på.
 
 ---
 
@@ -197,7 +199,7 @@ Dit eget materiale ind i Buttlers hukommelse. Fanen hedder **Fodre** og underst�
 
 Alt embeddes til pgvector og bruges til to ting: **dedup** (så Buttler ikke foreslår noget du allerede har skrevet) og **smagsprofil** (så den kan efterligne din vinkling).
 
-**Privatliv:** RLS låst til din bruger alene. Ingen deling, ingen offentlige links, ingen anden adgang. Det er dit arbejdsbord, ikke et produkt.
+**Privatliv:** RLS låst til din bruger alene. Ingen deling, ingen offentlige links, ingen anden adgang. Det er dit værktøj, ikke et produkt.
 
 ---
 
@@ -267,7 +269,7 @@ Buttler worker (Node + Claude Agent SDK + cron)  →  Railway / Fly, always-on
 | `drafts` | Udkast til henvendelser |
 | `agent_runs` | Logs, tokenforbrug, omkostning, status |
 | `instructions` | Versioneret instruksfil + godkendelseshistorik |
-| `briefs` | Dagens bord: dato, pitch-ids, status |
+| `briefs` | Dagens overblik: dato, pitch-ids, status |
 
 ---
 
@@ -277,7 +279,7 @@ Buttler worker (Node + Claude Agent SDK + cron)  →  Railway / Fly, always-on
 |---|---|---|
 | **0** | Repo, Supabase-projekt, pgvector, shadcn, auth låst til din mail, skema | En tom men låst bygning |
 | **1** | Kilderegistry + discovery-run + indsamling + observations | Data strømmer ind, du godkender serie-koblinger |
-| **2** | Analyse- og kuratorkørsel, pitch-kort, det friske bord kl. 08.00 | **En Buttler der arbejder** |
+| **2** | Analyse- og kuratorkørsel, pitch-kort, overblikket kl. 08.00 | **En Buttler der arbejder** |
 | **3** | Fodre-fanen med tekst/video/lyd + transskribering + dedup | Buttler kender dit arkiv |
 | **4** | Feedback overalt + hitrate + ugentlig selvjustering | Buttler bliver bedre hver uge |
 | **5** | Konkurrentovervågning + twist-engine | Andres historier bliver dine |

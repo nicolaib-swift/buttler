@@ -48,7 +48,7 @@ export async function proxy(request: NextRequest) {
 
     if (pathname === '/login') {
       const url = request.nextUrl.clone()
-      url.pathname = '/bord'
+      url.pathname = '/overblik'
       return NextResponse.redirect(url)
     }
   }

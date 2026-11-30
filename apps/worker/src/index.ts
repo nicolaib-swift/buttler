@@ -5,8 +5,8 @@ const TZ = 'Europe/Copenhagen'
 
 /**
  * Døgnrytmen fra BUTTLER_SPEC.md §5. Kørslerne er spredt, så en fejlet
- * indsamling kl. 02 kan nå at blive opdaget og gentaget, inden bordet
- * skal stå dækket kl. 08.
+ * indsamling kl. 02 kan nå at blive opdaget og gentaget, inden overblikket
+ * skal være klar kl. 08.
  *
  * Fase 1 har kun discovery. collect/analyse/curate kobles på her, efterhånden
  * som de bygges — rytmen er allerede på plads.

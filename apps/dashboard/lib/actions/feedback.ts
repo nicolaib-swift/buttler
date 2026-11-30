@@ -25,7 +25,7 @@ export async function submitFeedback(input: {
 
   if (error) return { ok: false as const, error: error.message }
 
-  revalidatePath('/bord')
+  revalidatePath('/overblik')
   return { ok: true as const }
 }
 
@@ -42,6 +42,6 @@ export async function setPitchStatus(
 
   if (error) return { ok: false as const, error: error.message }
 
-  revalidatePath('/bord')
+  revalidatePath('/overblik')
   return { ok: true as const }
 }
