@@ -1,25 +1,36 @@
 import { db } from '../db.js'
 import { INDICATORS } from '../indicators.js'
 import { withRun } from '../run.js'
-import { allTables, findTables, geoLevels } from '../sources/dst.js'
-import { looksRelevant, ministerområder } from '../sources/oda.js'
+import { allTables, byId, findTables, geoLevels, type DstTable } from '../sources/dst.js'
+import { looksRelevant, ministerområder, recentlyUpdated } from '../sources/oda.js'
 
 /**
  * Discovery oversætter indikatorkataloget til faktiske kilder og serier.
  *
- * Intet bliver aktivt af sig selv: DST-serier lander med approved_at = null,
- * og ministerområder lander med enabled = false. Buttler foreslår, Champ
- * godkender. Ved næste regeringsrokade kører vi discovery igen i stedet for
- * at rette i kode.
+ * Idempotent: ugodkendte forslag ryddes før nye lægges ind, så gentagne
+ * kørsler ikke hober duplikater op — og så en rettelse i kataloget faktisk
+ * slår igennem. Godkendte rækker røres aldrig.
+ *
+ * Intet bliver aktivt af sig selv: serier lander med approved_at = null,
+ * ministerområder med enabled = false. Buttler foreslår, Champ godkender.
  */
 export function discovery() {
   return withRun('discovery', async ({ owner }) => {
     const notes: string[] = []
+    const missing: string[] = []
 
-    // --- Folketinget: ét kilde-objekt pr. relevant ministerområde ---------
-    const dstSource = await upsertSource(owner, 'dst', 'Danmarks Statistik')
+    // ─── Oprydning: kun ugodkendte forslag ────────────────────────────────
+    await db.from('series').delete().eq('owner_id', owner).is('approved_at', null)
+    await db
+      .from('sources')
+      .delete()
+      .eq('owner_id', owner)
+      .eq('kind', 'folketinget')
+      .eq('enabled', false)
+
+    // ─── Folketinget: ét kilde-objekt pr. relevant ministerområde ─────────
     const areas = await ministerområder()
-    const relevant = areas.filter((a) => looksRelevant(a.navn))
+    const relevant = areas.filter((a) => looksRelevant(a.navn) && recentlyUpdated(a))
 
     for (const area of relevant) {
       await db.from('sources').upsert(
@@ -28,31 +39,37 @@ export function discovery() {
           kind: 'folketinget',
           label: area.navn,
           enabled: false,
-          config: {
-            aktor_id: area.id,
-            opdateringsdato: area.opdateringsdato,
-          },
+          config: { aktor_id: area.id, opdateringsdato: area.opdateringsdato },
         },
         { onConflict: 'owner_id,kind,label', ignoreDuplicates: true }
       )
     }
 
-    notes.push(`${relevant.length} ministerområder foreslået`)
+    notes.push(`${relevant.length} ministerområder`)
 
-    // --- Danmarks Statistik: find tabeller pr. indikator ------------------
+    // ─── Danmarks Statistik ───────────────────────────────────────────────
+    const dstSource = await upsertSource(owner, 'dst', 'Danmarks Statistik')
     const tables = await allTables()
     let proposed = 0
-    let unmatched: string[] = []
 
     for (const ind of INDICATORS) {
-      const matches = findTables(tables, ind.terms, 4)
+      const resolved: DstTable[] = []
 
-      if (matches.length === 0) {
-        unmatched.push(ind.indicator)
-        continue
+      for (const seed of ind.seeds) {
+        const table = byId(tables, seed)
+        if (table?.active) resolved.push(table)
+        // Et dødt seed er et signal, ikke en ikke-hændelse: tabellen er
+        // omdøbt eller nedlagt, og kataloget skal rettes.
+        else missing.push(`${ind.indicator}:${seed}`)
       }
 
-      for (const table of matches) {
+      if (ind.terms) {
+        for (const extra of findTables(tables, ind.terms, 3)) {
+          if (!resolved.some((t) => t.id === extra.id)) resolved.push(extra)
+        }
+      }
+
+      for (const table of resolved) {
         const { error } = await db.from('series').upsert(
           {
             owner_id: owner,
@@ -67,19 +84,16 @@ export function discovery() {
           },
           { onConflict: 'source_id,indicator,external_id', ignoreDuplicates: true }
         )
-
         if (!error) proposed++
       }
     }
 
-    notes.push(`${proposed} DST-serier foreslået af ${tables.length} tabeller`)
-    if (unmatched.length > 0) {
-      notes.push(`uden match: ${unmatched.join(', ')}`)
-    }
+    notes.push(`${proposed} serier af ${tables.length} tabeller`)
+    if (missing.length > 0) notes.push(`DØDE ID'ER: ${missing.join(', ')}`)
 
     return {
       summary: notes.join(' · '),
-      result: { ministries: relevant.length, series: proposed, unmatched },
+      result: { ministries: relevant.length, series: proposed, missing },
     }
   })
 }

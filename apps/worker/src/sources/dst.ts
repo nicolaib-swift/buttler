@@ -30,32 +30,38 @@ export async function tableInfo(id: string) {
   return res.json()
 }
 
+export function byId(tables: DstTable[], id: string): DstTable | undefined {
+  return tables.find((t) => t.id === id)
+}
+
 /**
- * Buttler kender ikke tabel-ID'er udefra — de ændrer sig, og gæt bliver stille
- * fejl. Den matcher i stedet mod kataloget og lader Champ godkende resultatet.
+ * Supplerende søgning. Kræver at ALLE termer matcher — ikke mindst én.
+ *
+ * Første version brugte "mindst én" og foreslog derfor "Husstande 1. januar"
+ * som boligsalgsstatistik, fordi ordet "antal" optrådte i tabellen. Et enkelt
+ * match på et generisk ord er støj, ikke et signal.
  */
 export function findTables(
   tables: DstTable[],
   terms: string[],
   limit = 5
 ): DstTable[] {
-  const needles = terms.map((t) => t.toLowerCase())
+  if (terms.length === 0) return []
+
+  const patterns = terms.map(
+    (t) => new RegExp(`(^|[^a-zæøå])${escapeRe(t.toLowerCase())}`, 'i')
+  )
 
   return tables
     .filter((t) => t.active)
     .map((t) => {
       const haystack = `${t.text} ${t.variables.join(' ')}`.toLowerCase()
-      const matched = needles.filter((n) => haystack.includes(n))
+      if (!patterns.every((p) => p.test(haystack))) return null
 
-      if (matched.length === 0) return null
-
-      // Nyere data og flere termramte vægter op. Geografisk nedbrydning vægter
-      // også op, fordi målgruppen er jysk og geografi er en kernescore.
+      // Geografisk nedbrydning vægter op: målgruppen er jysk, og geografi er
+      // en kernescore i pitch-kortet.
       const hasGeo = t.variables.some((v) => /område|kommune|region|landsdel/i.test(v))
-      const score =
-        matched.length * 10 +
-        (hasGeo ? 6 : 0) +
-        (t.latestPeriod >= '2026' ? 3 : 0)
+      const score = (hasGeo ? 6 : 0) + (t.latestPeriod >= '2026' ? 3 : 0)
 
       return { table: t, score }
     })
@@ -63,6 +69,10 @@ export function findTables(
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((x) => x.table)
+}
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 export function geoLevels(t: DstTable): string[] {

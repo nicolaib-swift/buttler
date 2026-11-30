@@ -62,6 +62,16 @@ rulle tilbage. Hitraten står på Buttler-fanen. Stiger den ikke, virker loopet 
 
 ## Status
 
-Fase 0 og dele af Fase 1 står. Discovery dækker Danmarks Statistik og
-Folketinget. Nationalbankens API er ikke offentligt tilgængeligt — renter hentes
-indtil videre via DST og ECB. Transskribering af video og lyd kommer i Fase 3.
+Fase 0 står. Discovery kører og dækker Danmarks Statistik (60 verificerede
+serier, heraf 15 med kommuneopdeling) og Folketinget (ministerområder med
+aktør-ID). Nationalbankens tal kommer via DST's `DN*`-tabeller, da deres eget
+API ikke er offentligt tilgængeligt.
+
+Mangler: godkendelses-UI på Kilder-fanen, indsamling af observationer,
+og analyse/kuratering i Fase 2. Transskribering af video og lyd i Fase 3.
+
+Ikke dækket af DST — skal hentes andre steder: ejendomsvurderinger
+(Vurderingsstyrelsen), afdragsfrihed og bidragssatser (Finans Danmark),
+elpriser (Forsyningstilsynet), liggetider (Boligsiden), kommunale
+grundskyldspromiller (kommunale nøgletal). Se `NOT_IN_DST` i
+`apps/worker/src/indicators.ts`.

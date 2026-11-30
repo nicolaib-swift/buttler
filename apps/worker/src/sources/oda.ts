@@ -40,13 +40,34 @@ export function dokumenttyper() {
   return odata<Typenavn>('Dokumenttype', { $select: 'id,type' })
 }
 
-/** Nøgleord der gør et ministerområde relevant for en privatøkonomi-beat. */
+/**
+ * Mønstre der gør et ministerområde relevant for en privatøkonomi-beat.
+ *
+ * Regex og ikke substring: første version brugte `includes('land')` og
+ * foreslog derfor Landbrugsministeriet og Ministeriet for Grønland.
+ */
 const RELEVANT = [
-  'skatte', 'vækst', 'finans', 'økonomi', 'bolig', 'by-', 'land',
-  'erhverv', 'beskæftigelse', 'indenrigs', 'digitalisering',
+  /skatte/,
+  /vækst/,
+  /finans/,
+  /\bøkonomi/,
+  /bolig/,
+  /erhverv/,
+  /^by-/, // "By-, Land- og Transportministeriet" — planlov og boligbyggeri
 ]
 
 export function looksRelevant(navn: string): boolean {
   const n = navn.toLowerCase()
-  return RELEVANT.some((r) => n.includes(r))
+  return RELEVANT.some((r) => r.test(n))
+}
+
+/**
+ * Listen indeholder både nuværende og nedlagte ministerier. Vi foreslår kun
+ * dem, der er opdateret inden for et år — ellers drukner de aktuelle i
+ * historik. Heuristik, ikke sandhed: derfor godkender Champ til sidst.
+ */
+export function recentlyUpdated(a: Aktor, months = 12): boolean {
+  const cutoff = new Date()
+  cutoff.setMonth(cutoff.getMonth() - months)
+  return new Date(a.opdateringsdato) >= cutoff
 }

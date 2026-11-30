@@ -41,12 +41,15 @@ Kilder lever i en `sources`-tabel med `enabled`, `weight` og løbende `hit_rate`
 - Huslejeudvikling og lejeboligmarkedet
 
 **B. Renter, realkredit og gæld**
-- Nationalbankens pengepolitiske rente
-- Realkreditrenter og obligationskurser
-- Bankernes udlånsrenter til husholdninger
-- Husholdningernes samlede gæld og gældskvote
-- Fordeling fast/variabel rente og afdragsfrihed
-- Bidragssatser
+- Rentesatser, dagligt og månedligt (`DNRENTD`, `DNRENTM`, `MPK3`)
+- Realkreditudlån, udestående og nye (`DNRUURI`, `DNRNURI`, `DNRIURQ`)
+- Realkreditobligationer (`DNVPDKR2`)
+- Statsgæld (`DNSOSB`)
+
+> **Nationalbanken:** deres eget API er ikke offentligt tilgængeligt — alle
+> stier under `nationalbanken.statistikbank.dk/api/v1/*` returnerer
+> Statistikbankens HTML-frameset. Men deres statistik ligger spejlet i DST
+> under `DN*`-tabeller og er dagsaktuel. Det er vejen ind.
 
 **C. Priser og inflation**
 - Forbrugerprisindeks, samlet og pr. varegruppe (fødevarer, el, varme, transport, husleje)
