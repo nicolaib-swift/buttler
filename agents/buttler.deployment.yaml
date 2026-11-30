@@ -48,11 +48,16 @@ initial_events:
           Regn konsekvenserne på husstandsarketyperne. Bryd ned på kommune.
           Tjek konkurrenterne og find twist. Dedupér mod Champs arkiv.
 
-          Skriv 3-7 pitch-kort til Supabase og én brief-række for i dag.
-          Kun kort der kommer gennem privatøkonomi-porten.
+          Skriv præcis 5 pitch-kort til Supabase og én brief-række for i dag.
+          Kun kort der kommer gennem privatøkonomi-porten. Hvert kort skal
+          have en ærlig confidence: hvor sikker er du på at Champ siger ja?
 
-          Fandt du ikke noget, der holder: skriv en brief der siger det, med
-          begrundelse. Et ærligt tomt overblik er et brugbart resultat.
+          Målet er at han finder mindst 3 af de 5 brugbare. Har du under tre
+          med confidence over 50, så skriv det først i briefen. Fyld ikke op
+          med noget du ved er tyndt.
+
+          Fandt du slet ikke noget, der holder: skriv en brief der siger det,
+          med begrundelse. Et ærligt tomt overblik er et brugbart resultat.
 
           Opdatér hukommelsen, før du slutter.
 

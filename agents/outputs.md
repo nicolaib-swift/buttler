@@ -116,6 +116,12 @@ Outputs-først gør kørslen enklere, ikke mere kompliceret. **Én kørsel kl. 0
 4. For hvert fund: regn konsekvensen på arketyperne, bryd ned på kommune
 5. Tjek konkurrenterne, find twist
 6. Dedupér mod Champs arkiv
-7. Skriv kortene, gem, opdatér hukommelsen
+7. Skriv de 5 kort med ærlig confidence, gem, opdatér hukommelsen
 
-Kl. 08.00 er der dækket op. Fejler kørslen, er der to timer til at opdage det.
+Kl. 08.00 ligger der fem kort. Fejler kørslen, er der to timer til at opdage det.
+
+## Målet
+
+**Mindst 3 af de 5 kort skal Champ finde relevante og brugbare.** Det er projektets eneste succeskriterium, og alt andet i dette dokument er midler til det.
+
+Hvert kort bærer Buttlers egen forudsigelse af, om Champ siger ja. Afstanden mellem forudsigelse og dom er læringssignalet — og den er mere oplysende end tommelfingeren alene, fordi den viser *hvor* dømmekraften svigter.

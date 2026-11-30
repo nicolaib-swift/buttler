@@ -52,6 +52,8 @@ export type Pitch = {
   core_value: string
   why_now: string
   gate_score: number
+  /** Buttlers forudsigelse 0-100 af om Champ siger ja. */
+  confidence: number
   scores: Scores
   score_total: number
   geo_angle: string | null
@@ -111,6 +113,9 @@ export type AgentRun = {
   summary: string | null
   error: string | null
 }
+
+/** Målet: Champ skal finde mindst 3 af dagens 5 kort brugbare. */
+export const DAILY_TARGET = { cards: 5, useful: 3 } as const
 
 export const SCORE_LABELS: Record<keyof Scores, string> = {
   geografi: 'Geografi',

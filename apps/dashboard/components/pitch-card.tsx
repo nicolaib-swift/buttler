@@ -87,6 +87,20 @@ export function PitchCard({ pitch }: { pitch: Pitch }) {
           <span className="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">
             score
           </span>
+          {/* Buttlers egen forudsigelse. Står her, så du kan se om den var
+              for optimistisk, før du åbner kortet. */}
+          <span
+            className={cn(
+              'tabular mt-2.5 text-xs',
+              pitch.confidence > 50 ? 'text-foreground' : 'text-muted-foreground'
+            )}
+            title={`Buttler er ${pitch.confidence} % sikker på at du siger ja`}
+          >
+            {pitch.confidence} %
+          </span>
+          <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+            tror
+          </span>
         </div>
 
         <div className="min-w-0 flex-1">

@@ -2,7 +2,9 @@
 
 Personlig, døgndrevet researchagent. Én læser.
 
-Kører som **Managed Agent** hos Anthropic: et scheduled deployment affyrer en session kl. 06.00 hver morgen, og kl. 08.00 ligger der pitch-kort klar til redaktionsmøde.
+Kører som **Managed Agent** hos Anthropic: et scheduled deployment affyrer en session kl. 06.00 hver morgen, og kl. 08.00 ligger der **5 historiebud** klar til redaktionsmøde.
+
+**Målet: mindst 3 af de 5 skal være brugbare.** Hitraten står øverst på Overblik-fanen. Stiger den ikke, virker loopet ikke.
 
 ```
 agents/            Buttlers instruks + agent-, environment- og deployment-definitioner

@@ -56,11 +56,25 @@ To timers margin til kl. 08.00. Fejler kørslen, er der tid til at opdage det �
 
 Affyringen jitres med op til 15 % af intervallet (maks 9 min), så regn ikke med minuttet.
 
+## Succeskriteriet: 3 af 5
+
+**Buttler leverer 5 historiebud hver morgen. Mindst 3 skal Champ finde relevante og brugbare.** Det er projektets eneste måling, og den står øverst på Overblik-fanen.
+
+Baren er høj med vilje. En erfaren journalist der pitcher fem historier til sin redaktør får typisk to-tre igennem — Buttler skal altså ramme niveauet for en kompetent kollega.
+
+**Fem pladser, men ingen udfyldning.** Har Buttler to gode fund en tirsdag, skal den ikke fylde op med tre tynde kort — det er præcis den støj Champ har afvist som "generisk". Har den under tre kort med `confidence` over 50, står det først i briefen, og de svage kort er tydeligt mærkede.
+
+**Buttler forudsiger sin egen score.** Hvert kort bærer en `confidence` 0–100 for, hvor sikker den er på et ja. Afstanden mellem forudsigelsen og Champs dom er kalibreringen — og den er et skarpere signal end tommelfingeren alene, fordi den viser *hvor* dømmekraften svigter, ikke blot at den gjorde.
+
+**Realistisk kurve.** Buttler kender ikke Champs smag ved første kørsel. Forventningen er 1 af 5 de første dage, og målet nået efter 30–50 vurderede kort — altså to-tre uger med daglig feedback. Projektet må ikke bedømmes på dag tre.
+
+**Målet er fælles.** De to ting der flytter mest er Champs: fodre arkivet, så Buttler kan dedupere og ramme hans stemme, og vurdere hvert kort, så afvisningerne bliver træningsdata. Uden det gætter Buttler lige så dårligt i uge fem som i uge ét.
+
 ## Læringsloopet
 
 Det afgørende afsnit. Kvaliteten kommer herfra, ikke fra en bedre prompt dag ét.
 
-1. **Feedback på hvert kort** — 👍/👎 + begrundelsestags + kommentar. 15 sekunder pr. kort.
+1. **Feedback på hvert kort** — 👍/👎 + begrundelsestags + kommentar. 15 sekunder pr. kort, 75 sekunder for dagens fem. Det er prisen for at målet nås.
 2. **Buttler læser `feedback`-tabellen ved hver kørsels start.** Afviste mønstre destilleres til `champ/afvist.md` i hukommelsen. Den foreslår ikke det samme igen.
 3. **Hitrate pr. kilde i `sources`.** Leverer en kilde ikke over 30 dage, foreslår Buttler selv at slå den fra.
 4. **Hitrate på Buttler-fanen.** Stiger tallet ikke, virker loopet ikke — og det skal være synligt, ikke skjult.

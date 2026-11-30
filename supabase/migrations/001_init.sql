@@ -85,6 +85,10 @@ create table pitches (
   -- Porten: privatøkonomi-relevans 0-10. Under 6 kommer kortet ikke på bordet,
   -- uanset score_total. Privatøkonomi er overlæggeren, ikke en delscore.
   gate_score    smallint not null default 0,
+  -- Buttlers egen forudsigelse 0-100: hvor sikker er den på at Champ siger
+  -- ja? Afstanden mellem denne og den faktiske feedback er kalibreringen,
+  -- og den er et skarpere læringssignal end tommelfingeren alene.
+  confidence    smallint not null default 0,
   -- delscorer: geografi, nyhedskriterier, liberalt, pengepung, holdbarhed
   scores        jsonb not null default '{}',
   score_total   integer not null default 0,
