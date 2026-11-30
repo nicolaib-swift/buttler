@@ -54,6 +54,16 @@ Arbejdsdelingen er skarp og håndhæves i instruksen: **hukommelse = hvad Buttle
 
 En reel omkostning, og den er bevidst. Alternativet — alt i memory store — giver ingen brugbar flade at klikke i. Alternativet — alt i Supabase — tvinger agenten til at bruge en database som filsystem gennem et REST-API, hvor den kunne have skrevet en fil.
 
+## Netadgang: begrænset, og hvorfor det ikke koster noget
+
+Sandkassen kører med `networking: limited` og en allowlist på syv værter.
+
+Det lyder som en begrænsning af en researchagent, men det er det ikke: **`web_search` og `web_fetch` er server-side tools.** De kører på Anthropics infrastruktur, ikke i containeren, og rammer derfor ikke allowlisten. Containeren skal kun selv nå de API'er den `curl`er — en kort, kendt liste.
+
+Gevinsten er reel. Buttler læser indhold fra fremmede websider, mens Champs **upublicerede** historieidéer ligger i sandkassen. Et indlejret instruks på en side kunne forsøge at få dem sendt videre; med en allowlist findes der ingen vej ud.
+
+Opdelingen står i instruksen, så Buttler ikke spilder kørsler på at `curl`e værter der ikke svarer: **`curl` til de syv, `web_fetch` til alt andet.**
+
 ## Hvordan Buttler skriver til Supabase
 
 Service-role-nøglen ligger i en **vault** som `environment_variable`-credential. Sandkassen ser en uigennemsigtig pladsholder; den rigtige nøgle substitueres ved udgang, bundet til Supabase-værten og kun i headers.

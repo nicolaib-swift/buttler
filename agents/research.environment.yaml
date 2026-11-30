@@ -1,20 +1,49 @@
 # Sandkassen Buttlers værktøjer kører i.
 #
-# Netværk er bevidst unrestricted. En researchagent følger links den ikke
-# kendte på forhånd — en allowlist ville skulle rumme halvdelen af det danske
-# internet og stadig fejle stille, når en kilde flytter domæne.
+# RETTELSE: den første version af denne fil satte networking til
+# `unrestricted` med argumentet "en researchagent følger links den ikke
+# kendte på forhånd". Argumentet er forkert.
 #
-# Afvejningen er eksplicit: sandkassen har bred netadgang, men ingen
-# credentials. Supabase-nøglen ligger i en vault og substitueres ved udgang,
-# så koden i sandkassen aldrig kan læse den.
+# `web_search` og `web_fetch` er SERVER-side tools — de kører på Anthropics
+# infrastruktur, ikke i containeren. At begrænse containerens netværk
+# ødelægger derfor ikke websøgning.
+#
+# Containeren skal kun selv nå en kort, kendt liste: de danske API'er den
+# curl'er, plus Supabase. Alt andet går gennem web-værktøjerne.
+#
+# Og det er værd at lukke ned: Buttler læser indhold fra fremmede websider,
+# mens dine UPUBLICEREDE historieidéer ligger i sandkassen. Et indlejret
+# instruks på en side kunne forsøge at få dem sendt videre. Med en
+# allowlist er der ingen vej ud.
 
 name: buttler-research
 
 description: >
-  Sandkasse til Buttlers daglige researchkørsel. Netadgang til danske
-  åbne API'er, medier og analysehuse. Python til regnestykker.
+  Sandkasse til Buttlers daglige researchkørsel. Netadgang til de danske
+  åbne API'er og Supabase; alt andet web går gennem server-side
+  web_search og web_fetch. Python til regnestykker.
 
 config:
   type: cloud
   networking:
-    type: unrestricted
+    type: limited
+
+    # Buttler installerer formentlig pandas/numpy til regnestykkerne, og vi
+    # ved ikke hvad der er forudinstalleret. Slås fra igen, når vi har set
+    # hvad den faktisk hentede — så erklærer vi pakkerne i stedet.
+    allow_package_managers: true
+
+    # Ingen MCP-servere konfigureret. Slås til den dag vi tilføjer en.
+    allow_mcp_servers: false
+
+    allowed_hosts:
+      # Strengt nødvendige
+      - api.statbank.dk                     # Danmarks Statistik
+      - oda.ft.dk                           # Folketingets Åbne Data
+      - vijhqtekdhhevvlaxydv.supabase.co    # pitch-kort, feedback, arkiv
+
+      # Kilder vi ved den skal hente struktureret fra
+      - www.hoeringsportalen.dk
+      - www.retsinformation.dk
+      - data-api.ecb.europa.eu
+      - ec.europa.eu                        # Eurostat
