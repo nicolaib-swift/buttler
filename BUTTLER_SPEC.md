@@ -20,7 +20,19 @@ Input-listen er udledt af afleveringerne, ikke omvendt. **Et input der ikke tjen
 
 Samme disciplin gælder persistens. Den oprindelige version af dette projekt havde et ETL-lag der spejlede Danmarks Statistik ind i en `observations`-tabel. Det var dataingeniør-refleks: tallene er friske i det øjeblik de hentes, så agenten hentede dem bare live i stedet, og tabellen røg.
 
-## Tre lag
+## Tre cockpits, tre opgaver
+
+```
+Claude Console      Opsætning (engangs) + spor en kørsel live, kald for kald
+git + sync-prompt   Instruksen. Den ændrer sig ugentligt og skal kunne diffes
+Buttler-dashboard   Resultatet: kort, feedback, hitrate — og styringen af Buttler
+```
+
+Det er ikke tre overlappende flader. Console ved intet om Champs journalistiske smag; dashboardet kan ikke vise et værktøjskald bedre end Console; en textarea i en browser kan ikke diffe en prompt. Hver flade gør det, de andre ikke kan.
+
+**Vi bygger bevidst ikke** et session-trace-view i dashboardet. Console gør det bedre; dashboardet linker.
+
+## Lagene under
 
 ```
 Managed Agent (Anthropic)          Buttler. Løkken, sandkassen, cron-planen
@@ -47,6 +59,22 @@ En reel omkostning, og den er bevidst. Alternativet — alt i memory store — g
 Service-role-nøglen ligger i en **vault** som `environment_variable`-credential. Sandkassen ser en uigennemsigtig pladsholder; den rigtige nøgle substitueres ved udgang, bundet til Supabase-værten og kun i headers.
 
 Konsekvensen er, at kode i sandkassen — **også kode Buttler selv skriver** — ikke kan læse nøglen. Det er ikke en konvention, det er hvor substitutionen sker.
+
+## Styring fra dashboardet
+
+Dashboardet holder en Anthropic-nøgle serverside (`server-only`, så det er en byggefejl at importere klienten i en client component) og kan derfra:
+
+| Kontrol | Kald |
+|---|---|
+| Kør nu | `deployments.run` |
+| Pause / genoptag | `deployments.pause` / `unpause` |
+| Spørg Buttler | `sessions.create` med Champs besked som `initial_events` |
+| Styr undervejs | `sessions.events.send` med en `user.message` |
+| Afbryd | `sessions.events.send` med `user.interrupt` |
+
+**"Spørg Buttler" kræver ingen ekstra agent.** En ad hoc-session med Buttler-agenten er den samme agent med en anden kickoff-besked — deployment'et leverer cron'ens, dashboardet leverer Champs. Ad hoc-sessioner har deres eget, lavere loft ($1), fordi et løbsk spørgsmål ikke skal koste det samme som en fuld morgenkørsel.
+
+Afbrydelsen stopper agenten ved næste sikre punkt, ikke øjeblikkeligt, og agenten ser den ikke som en besked — den standser bare.
 
 ## Døgnrytmen
 
@@ -97,7 +125,7 @@ Håndhævet i kode og skema, ikke kun i prosa:
 | `apps/dashboard` | Next.js 16 + shadcn, port 3002 → Vercel |
 | `apps/cli` | Administrationskommandoer mod Supabase. Ikke en runtime |
 | `agents/` | Agent-, environment- og deployment-definitioner + instruks |
-| `scripts/apply.sh` | Opretter og opdaterer Buttler hos Anthropic |
+| `scripts/sync-prompt.sh` | git → Anthropic. Ny agent-version pr. kørsel |
 | `supabase/migrations/` | 8 tabeller. Køres i SQL Editor |
 
 **Model:** `claude-opus-5`, effort `high`. Vi sweeper `medium` og `xhigh` på faktiske kørsler, før vi låser den. Live-dokumentationen nævner også en nyere `claude-opus-5-5` — værd at prøve, når vi har et baseline-tal at sammenligne med.

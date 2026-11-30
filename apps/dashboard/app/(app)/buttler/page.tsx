@@ -1,7 +1,10 @@
 import { formatDistanceToNow } from 'date-fns'
 import { da } from 'date-fns/locale'
 import { createClient } from '@/lib/supabase/server'
+import { consoleUrl } from '@/lib/anthropic'
+import { readStatus } from '@/lib/buttler-status'
 import type { AgentRun } from '@/lib/types'
+import { ButtlerControls } from '@/components/buttler-controls'
 import { EmptyState } from '@/components/empty-state'
 import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
@@ -42,11 +45,19 @@ export default async function ButtlerPage() {
 
   const last = runs?.[0]
 
+  const status = await readStatus()
+  // Workspace-ID'et hører ikke i browserbundlet, så linkene bygges her.
+  const consoleUrls = Object.fromEntries(
+    status.live.map((s) => [s.id, consoleUrl(s.id)])
+  )
+
   return (
     <>
       <PageHeader title="Buttler" subtitle="Hvor hårdt arbejder han, og bliver han bedre?" />
 
       <div className="space-y-10 px-8 py-6">
+        <ButtlerControls status={status} consoleUrls={consoleUrls} />
+
         <section className="grid grid-cols-3 gap-4">
           <Stat
             label="Hitrate, 7 dage"
