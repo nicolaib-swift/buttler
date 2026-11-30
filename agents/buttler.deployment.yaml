@@ -31,6 +31,19 @@ resources:
 vault_ids:
   - ${VAULT_ID}
 
+# Håndhævet spend-loft pr. session — ikke et hint til modellen, men en
+# hård grænse platformen afbryder ved. `amount` er hele US-cents som
+# streng, så der aldrig anvendes flydende-komma-afrunding.
+#
+# $2,00 pr. kørsel × ~30 dage ≈ 410 kr/md i værste fald, altså inden for
+# budgettet med luft. Nås loftet, går sessionen idle med stop-grunden
+# `budget_reached` — synligt i agent_runs, ikke en stille afkortning.
+budget:
+  type: limit
+  max_list_cost:
+    amount: "200"
+    currency: USD
+
 initial_events:
   - type: user.message
     content:

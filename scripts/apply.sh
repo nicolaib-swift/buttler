@@ -3,10 +3,10 @@
 # Opretter Buttler som Managed Agent. Idempotent: gemte ID'er i .ids
 # genbruges, så gentagne kørsler opdaterer frem for at duplikere.
 #
-# FORBEHOLD: dette script er ikke kørt. Managed Agents er beta, og
-# underkommandonavnene herunder er skrevet ud fra dokumentationen, ikke
-# ud fra en kørsel. Fejler et kald, så tjek `ant beta:<resource> --help`
-# frem for at antage at konceptet er forkert.
+# Ressource- og flagnavne er verificeret mod `ant` 2.14.1. Scriptet er
+# stadig ikke kørt end-to-end — Managed Agents er beta, så fejler et kald,
+# tjek `ant beta:<resource> create --help` frem for at antage at konceptet
+# er forkert.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -80,9 +80,9 @@ if [ -z "${STORE_ID:-}" ]; then
 
   echo "→ Seeder referencedokumenter"
   for pair in \
-    "reference/datakilder.md:agents/datakilder.md" \
-    "reference/aarskalender.md:agents/aarskalender.md" \
-    "reference/husstande.md:agents/husstande.md"
+    "/reference/datakilder.md:agents/datakilder.md" \
+    "/reference/aarskalender.md:agents/aarskalender.md" \
+    "/reference/husstande.md:agents/husstande.md"
   do
     ant beta:memory-stores:memories create \
       --memory-store-id "$STORE_ID" \
@@ -94,7 +94,7 @@ if [ -z "${STORE_ID:-}" ]; then
   # Tomme stubbe, så Buttler har noget at skrive i frem for at skulle
   # gætte strukturen selv. Watermarks og hitrate hører i Supabase, ikke her —
   # det er tal Champ skal kunne se på Kilder-fanen.
-  for p in champ/smagsprofil.md champ/afvist.md; do
+  for p in /champ/smagsprofil.md /champ/afvist.md; do
     ant beta:memory-stores:memories create \
       --memory-store-id "$STORE_ID" --path "$p" \
       --content "# ${p}

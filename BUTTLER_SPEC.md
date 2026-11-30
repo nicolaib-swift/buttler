@@ -100,7 +100,9 @@ Håndhævet i kode og skema, ikke kun i prosa:
 | `scripts/apply.sh` | Opretter og opdaterer Buttler hos Anthropic |
 | `supabase/migrations/` | 8 tabeller. Køres i SQL Editor |
 
-**Model:** `claude-opus-5`, effort `high`. Vi sweeper `medium` og `xhigh` på faktiske kørsler, før vi låser den. `task_budget` sætter loftet.
+**Model:** `claude-opus-5`, effort `high`. Vi sweeper `medium` og `xhigh` på faktiske kørsler, før vi låser den. Live-dokumentationen nævner også en nyere `claude-opus-5-5` — værd at prøve, når vi har et baseline-tal at sammenligne med.
+
+**Spend-loft:** `budget.max_list_cost` på $2,00 pr. session — et **håndhævet** loft, ikke et hint. Nås det, går sessionen idle med stop-grunden `budget_reached`, synligt i `agent_runs`. Én kørsel dagligt giver ~410 kr/md i værste fald.
 
 ## Status
 
