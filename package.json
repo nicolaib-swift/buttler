@@ -5,9 +5,9 @@
     "dev": "pnpm --filter dashboard dev",
     "build": "turbo build",
     "lint": "turbo lint",
-    "apply": "./scripts/apply.sh",
     "doctor": "pnpm --filter cli doctor",
-    "setpassword": "pnpm --filter cli setpassword"
+    "setpassword": "pnpm --filter cli setpassword",
+    "sync-prompt": "./scripts/sync-prompt.sh"
   },
   "devDependencies": {
     "turbo": "^2.3.3",

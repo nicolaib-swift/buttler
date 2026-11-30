@@ -8,7 +8,7 @@ Kører som **Managed Agent** hos Anthropic: et scheduled deployment affyrer en s
 
 ```
 agents/            Buttlers instruks + agent-, environment- og deployment-definitioner
-scripts/apply.sh   Opretter og opdaterer Buttler hos Anthropic
+scripts/           sync-prompt.sh — holder instruksen i git synkron med Anthropic
 apps/dashboard     Next.js 16 + shadcn. Port 3002. Deployes til Vercel
 apps/cli           Administrationskommandoer mod Supabase
 supabase/          Migrationer. Køres i Supabase SQL Editor
@@ -40,15 +40,17 @@ pnpm setpassword  # sæt kodeord, skjult indtastning
 
 **4. Buttler selv**
 
-Kræver `ant` CLI og at din organisation har adgang til Managed Agents — begge dele skal verificeres først.
+Agent, environment, memory store, vault og deployment oprettes i [Claude Console](https://platform.claude.com). Det er en engangsopgave, og brugerfladen er bedre til den end et script.
+
+Instruksen er undtagelsen — den ændrer sig ugentligt og skal kunne diffes:
 
 ```bash
 brew install anthropics/tap/ant
 ant auth login
-pnpm apply        # opretter environment, agent, memory store, vault, deployment
+pnpm sync-prompt <agent-id>   # git → Anthropic, ny agent-version
 ```
 
-Scriptet er idempotent: ID'er gemmes i `.ids` og genbruges, så gentagne kørsler opdaterer frem for at duplikere. Ret i `agents/system-prompt.md` og kør `pnpm apply` igen — det laver en ny agent-version du kan rulle tilbage fra.
+Console er også cockpittet til at **se en kørsel**: hvert værktøjskald, hvert svar, live. Buttler-dashboardet er cockpittet til **resultatet** — kort, feedback, hitrate.
 
 Test uden at vente til kl. 06: `ant beta:deployments run --deployment-id <id>`.
 
