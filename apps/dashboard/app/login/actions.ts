@@ -19,7 +19,11 @@ export async function login(formData: FormData) {
   const { error } = await supabase.auth.signInWithPassword({ email, password })
 
   if (error) {
-    redirect('/login?error=invalid')
+    // Den rigtige årsag hører i serverloggen, ikke i URL'en. "Email not
+    // confirmed" og "Invalid login credentials" er to vidt forskellige
+    // problemer, og uden beskeden fejlsøger man i blinde.
+    console.error(`[login] afvist: ${error.message} (status ${error.status})`)
+    redirect(`/login?error=invalid&why=${encodeURIComponent(error.message)}`)
   }
 
   revalidatePath('/', 'layout')

@@ -6,7 +6,9 @@
     "build": "turbo build",
     "lint": "turbo lint",
     "worker": "pnpm --filter worker dev",
-    "run:discovery": "pnpm --filter worker discovery"
+    "run:discovery": "pnpm --filter worker discovery",
+    "doctor": "pnpm --filter worker doctor",
+    "setpassword": "pnpm --filter worker setpassword"
   },
   "devDependencies": {
     "turbo": "^2.3.3",

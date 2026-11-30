@@ -11,9 +11,9 @@ const MESSAGES: Record<string, string> = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>
+  searchParams: Promise<{ error?: string; why?: string }>
 }) {
-  const { error } = await searchParams
+  const { error, why } = await searchParams
 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
@@ -43,9 +43,14 @@ export default async function LoginPage({
           </div>
 
           {error && (
-            <p className="text-sm text-destructive">
-              {MESSAGES[error] ?? 'Noget gik galt.'}
-            </p>
+            <div className="space-y-1">
+              <p className="text-sm text-destructive">
+                {MESSAGES[error] ?? 'Noget gik galt.'}
+              </p>
+              {why && (
+                <p className="font-mono text-xs text-muted-foreground">{why}</p>
+              )}
+            </div>
           )}
 
           <Button type="submit" className="w-full">

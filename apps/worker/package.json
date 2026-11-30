@@ -8,6 +8,9 @@
     "start": "tsx src/index.ts",
     "build": "tsc --noEmit",
     "discovery": "tsx src/cli.ts discovery",
+    "doctor": "tsx src/cli.ts doctor",
+    "setpassword": "tsx src/cli.ts setpassword",
+    "report": "tsx src/cli.ts report",
     "collect": "tsx src/cli.ts collect",
     "lint": "tsc --noEmit"
   },

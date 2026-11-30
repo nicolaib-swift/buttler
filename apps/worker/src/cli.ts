@@ -1,9 +1,13 @@
 import { discovery } from './runs/discovery.js'
+import { doctor } from './runs/doctor.js'
 import { report } from './runs/report.js'
+import { setpassword } from './runs/setpassword.js'
 
 const COMMANDS = {
   discovery,
   report,
+  doctor,
+  setpassword,
 } as const
 
 const name = process.argv[2] as keyof typeof COMMANDS | undefined
