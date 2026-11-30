@@ -2,13 +2,12 @@
   "name": "buttler",
   "private": true,
   "scripts": {
-    "dev": "turbo dev",
+    "dev": "pnpm --filter dashboard dev",
     "build": "turbo build",
     "lint": "turbo lint",
-    "worker": "pnpm --filter worker dev",
-    "run:discovery": "pnpm --filter worker discovery",
-    "doctor": "pnpm --filter worker doctor",
-    "setpassword": "pnpm --filter worker setpassword"
+    "apply": "./scripts/apply.sh",
+    "doctor": "pnpm --filter cli doctor",
+    "setpassword": "pnpm --filter cli setpassword"
   },
   "devDependencies": {
     "turbo": "^2.3.3",

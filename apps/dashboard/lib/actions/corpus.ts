@@ -32,7 +32,6 @@ export async function addCorpusItem(input: {
     is_proud: input.isProud ?? false,
     is_flop: input.isFlop ?? false,
     tags: input.tags ?? [],
-    // embedding sættes af workeren — den har API-nøglen til Voyage.
   })
 
   if (error) return { ok: false as const, error: error.message }

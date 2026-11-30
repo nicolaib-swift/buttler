@@ -1,0 +1,20 @@
+# Sandkassen Buttlers værktøjer kører i.
+#
+# Netværk er bevidst unrestricted. En researchagent følger links den ikke
+# kendte på forhånd — en allowlist ville skulle rumme halvdelen af det danske
+# internet og stadig fejle stille, når en kilde flytter domæne.
+#
+# Afvejningen er eksplicit: sandkassen har bred netadgang, men ingen
+# credentials. Supabase-nøglen ligger i en vault og substitueres ved udgang,
+# så koden i sandkassen aldrig kan læse den.
+
+name: buttler-research
+
+description: >
+  Sandkasse til Buttlers daglige researchkørsel. Netadgang til danske
+  åbne API'er, medier og analysehuse. Python til regnestykker.
+
+config:
+  type: cloud
+  networking:
+    type: unrestricted

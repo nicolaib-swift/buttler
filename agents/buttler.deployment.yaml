@@ -1,0 +1,62 @@
+# Den daglige kørsel.
+#
+# Én session kl. 06.00 i stedet for fire spredte kørsler. Agenten kan selv
+# holde rækkefølgen — indsamling, analyse og kuratering er ikke tre systemer,
+# det er tre afsnit i samme opgave.
+#
+# 06.00 giver to timers margin til kl. 08.00. Affyringen jitres med op til
+# 15 % af intervallet (maks 9 min), så regn ikke med minuttet.
+#
+# Pladsholderne substitueres af scripts/apply.sh fra .ids. YAML'en pipes hel
+# ind frem for at bygges af flag — nestede felter som resources er for nemme
+# at stave forkert på kommandolinjen.
+
+name: Buttler morgenkørsel
+
+agent: ${AGENT_ID}
+environment_id: ${ENV_ID}
+
+resources:
+  # Buttlers hukommelse. Mountes i sandkassen; agenten læser og skriver med
+  # de almindelige filværktøjer.
+  - type: memory_store
+    memory_store_id: ${STORE_ID}
+    access: read_write
+    instructions: >
+      Din hukommelse. reference/ rummer datakilder, årskalender og
+      husstandsarketyper — opdatér dem når du finder bedre tal.
+      champ/ rummer smagsprofil og afviste fund. kilder/sidst-set.md
+      er din opdateringsdetektor. Læs alle tre før du begynder.
+
+vault_ids:
+  - ${VAULT_ID}
+
+initial_events:
+  - type: user.message
+    content:
+      - type: text
+        text: |
+          Godmorgen. Kør dagens research.
+
+          Start i hukommelsen: læs reference/, champ/ og kilder/sidst-set.md,
+          så du ved hvad du sidst så, og hvad Champ har afvist.
+
+          Derefter rækkefølgen fra outputs.md: opdateringsdetektoren først
+          (hvilke DST-tabeller har nye tal siden sidst?), så Folketinget,
+          så årskalenderen — er der en frist inden for 14 dage?
+
+          Regn konsekvenserne på husstandsarketyperne. Bryd ned på kommune.
+          Tjek konkurrenterne og find twist. Dedupér mod Champs arkiv.
+
+          Skriv 3-7 pitch-kort til Supabase og én brief-række for i dag.
+          Kun kort der kommer gennem privatøkonomi-porten.
+
+          Fandt du ikke noget, der holder: skriv en brief der siger det, med
+          begrundelse. Et ærligt tomt overblik er et brugbart resultat.
+
+          Opdatér hukommelsen, før du slutter.
+
+schedule:
+  type: cron
+  expression: "0 6 * * *"
+  timezone: Europe/Copenhagen

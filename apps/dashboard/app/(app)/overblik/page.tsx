@@ -54,7 +54,7 @@ export default async function OverblikPage() {
           ) : (
             <EmptyState
               title="Ingen idéer endnu"
-              body="Buttler har ikke kørt. Når workeren er sat op og kilderne godkendt, ligger dagens idéer her hver morgen kl. 08.00."
+              body="Buttler har ikke kørt endnu. Når morgenkørslen er sat op, ligger dagens idéer her hver dag kl. 08.00 — rangeret, med regnestykker og kildeforslag."
             />
           )}
         </section>

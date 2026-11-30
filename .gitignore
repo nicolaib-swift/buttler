@@ -13,3 +13,7 @@ next-env.d.ts
 
 .DS_Store
 *.log
+
+# ID'er på oprettede Managed Agents-ressourcer. Lokale, ikke secrets,
+# men de er miljøspecifikke og hører ikke i git.
+.ids

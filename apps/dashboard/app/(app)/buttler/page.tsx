@@ -9,10 +9,8 @@ import { Badge } from '@/components/ui/badge'
 export const dynamic = 'force-dynamic'
 
 const RUN_LABELS: Record<AgentRun['kind'], string> = {
-  discovery: 'Discovery',
-  collect: 'Indsamling',
-  analyse: 'Analyse',
-  curate: 'Kuratering',
+  morning: 'Morgenkørsel',
+  manual: 'Manuel kørsel',
   selftune: 'Selvjustering',
 }
 
@@ -113,7 +111,7 @@ export default async function ButtlerPage() {
           ) : (
             <EmptyState
               title="Buttler har ikke arbejdet endnu"
-              body="Når workeren kører, står hver kørsel her med varighed, forbrug og resultat. Fejler en kørsel, kan du se præcis hvorfor."
+              body="Når morgenkørslen har kørt, står hver session her med forbrug og resultat. Fejler en kørsel kl. 06, kan du se præcis hvorfor — to timer før du skal bruge den."
             />
           )}
         </section>

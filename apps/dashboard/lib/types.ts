@@ -8,10 +8,10 @@ export type PitchStatus =
   | 'candidate' | 'served' | 'pinned' | 'used' | 'warm' | 'killed'
 
 export type CorpusKind = 'article' | 'video' | 'audio' | 'note' | 'link'
-export type RunKind = 'discovery' | 'collect' | 'analyse' | 'curate' | 'selftune'
+export type RunKind = 'morning' | 'manual' | 'selftune'
 export type RunStatus = 'running' | 'ok' | 'failed'
 
-/** Delscorer. Vægtene ligger i instructions.scoring, ikke her. */
+/** Delscorer. Vægtene står i agents/system-prompt.md, ikke her. */
 export type Scores = {
   geografi?: number
   nyhedskriterier?: number
@@ -85,18 +85,6 @@ export type Source = {
   misses: number
 }
 
-export type Series = {
-  id: string
-  source_id: string
-  indicator: string
-  theme: string
-  external_id: string
-  geo_levels: string[]
-  unit: string | null
-  approved_at: string | null
-  notes: string | null
-}
-
 export type CorpusItem = {
   id: string
   kind: CorpusKind
@@ -132,7 +120,7 @@ export const SCORE_LABELS: Record<keyof Scores, string> = {
   holdbarhed: 'Holdbarhed',
 }
 
-/** Maksimum pr. delscore. Spejler standardvægtene i instructions.scoring. */
+/** Maksimum pr. delscore. Spejler vægtene i agents/system-prompt.md. */
 export const SCORE_MAX: Record<keyof Scores, number> = {
   geografi: 25,
   nyhedskriterier: 25,

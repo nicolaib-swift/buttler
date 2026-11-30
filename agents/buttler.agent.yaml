@@ -1,0 +1,29 @@
+# Buttler — agent-definition.
+#
+# Systemprompten leveres med --system @file af scripts/apply.sh, fordi den er
+# komponeret af flere filer. Se scriptet.
+#
+# Referencedokumenterne (datakilder, årskalender, husstandsarketyper) ligger
+# IKKE her. De seedes i memory store, fordi Buttler selv skal opdatere dem —
+# udfylde husstandstal fra DST, genverificere kalenderdatoer. En prompt kan
+# den ikke skrive i.
+
+name: Buttler
+
+model:
+  id: claude-opus-5
+  # Research og agentisk arbejde. 'high' er udgangspunktet; vi måler og
+  # sweeper medium/xhigh på faktiske kørsler, før vi låser den.
+  effort: high
+
+description: >
+  Personlig researchagent for Nicolai Bøttkjær, privatøkonomisk analytiker
+  på Jyllands-Posten. Kører autonomt hver morgen kl. 06.00 og leverer
+  pitch-kort til redaktionsmøde kl. 08.00.
+
+tools:
+  # bash, read, write, edit, glob, grep, web_fetch, web_search.
+  # bash dækker både curl mod de danske API'er og Python til regnestykkerne.
+  - type: agent_toolset_20260401
+    default_config:
+      enabled: true
